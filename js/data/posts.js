@@ -935,6 +935,46 @@ const POSTS = [
 
       <p>Thirty days, documented as it happened rather than cleaned up afterward. That was always the actual goal.</p>
     `
+  },
+
+  {
+    id: "mcsi-hemingway-app-readability",
+    title: "Improving Writing Readability with the Hemingway App",
+    date: "2026-09-25",
+    excerpt: "Another MCSI exercise — using the Hemingway App to take a piece of writing from a graduate-level readability score down to something genuinely easy to read, and why that skill matters in cybersecurity communication.",
+    body: `
+      <p>Completed another MCSI exercise today, this one focused on the Hemingway App — a writing tool built specifically to flag overly complex sentences and give a concrete readability score, rather than just a vague sense of "this reads awkwardly."</p>
+
+      <h2>What the Tool Actually Does</h2>
+      <p>Hemingway highlights sentences that are hard to follow, flags passive voice, and calls out adverbs and phrases that could be simplified, then assigns the overall text a grade-level readability score — essentially, the U.S. school grade a reader would need to comfortably follow the writing. The exercise was to take a piece of genuinely complex writing, confirm it scored above an 11th-grade reading level, then revise it until it dropped below a 7th-grade level, while keeping the actual meaning intact.</p>
+
+      <h2>Why This Isn't Just a Writing Exercise</h2>
+      <p>A high readability score usually isn't really about vocabulary — it's about sentence structure. Long, multi-clause sentences stacked with qualifiers are what actually drag a readability score up, far more than any individual difficult word. Fixing that meant breaking dense sentences into shorter, more direct ones, and cutting anything that wasn't load-bearing to the actual message.</p>
+
+      <h2>The Cybersecurity Connection</h2>
+      <p>This matters more in security work than it might first appear. An incident report, a vulnerability writeup, or an instruction to non-technical staff during an active incident all fail the moment the reader has to re-read a sentence to understand it — and in an active incident, that delay has a real cost. Clear, low-friction writing isn't a soft skill sitting outside the technical work; it's often the difference between a finding that gets acted on immediately and one that gets misread or ignored under pressure.</p>
+      <p><img class="post-image" src="assets/blog/img/mcsi-6.png" alt="MCSI Certificate"></p>
+    `
+  },
+
+  {
+    id: "mcsi-grammarly-writing-accuracy",
+    title: "Using Grammarly to Clean Up Spelling and Grammar in Professional Writing",
+    date: "2026-09-25",
+    excerpt: "An MCSI exercise using Grammarly to catch and correct spelling and grammatical errors in written communication, and why small writing mistakes carry real professional weight.",
+    body: `
+      <p>Completed another writing-focused MCSI exercise, this time using Grammarly — a widely used AI-powered tool that scans text for spelling errors, grammatical mistakes, and stylistic issues, then explains why each suggestion is being made rather than just silently correcting it.</p>
+
+      <h2>The Exercise</h2>
+      <p>The task was to take a piece of writing containing real spelling and grammar issues, run it through Grammarly, and work through its suggestions deliberately — not accepting every change automatically, but checking each one against the actual intended meaning and tone before applying it.</p>
+
+      <h2>Why "Deliberately" Matters Here</h2>
+      <p>The real skill being tested wasn't "can Grammarly fix your writing" — it was learning to evaluate a suggested correction rather than blindly trusting it. Some suggestions are purely mechanical (a missing comma, a misspelled word) and safe to accept without much thought. Others touch tone or phrasing in ways that can quietly shift the intended meaning of a sentence, and those need a genuine judgment call, not automatic acceptance.</p>
+
+      <h2>Why This Is Worth Taking Seriously</h2>
+      <p>A message full of typos and grammar mistakes doesn't just look careless — it actively undermines trust in the content itself, especially in a professional or technical context where precision is supposed to be the whole point. A client email, a security report, or a public writeup with sloppy grammar can make a reader question the rigor of the work behind it, regardless of how solid that work actually is. Clean, accurate writing is part of how competence gets communicated, not just decoration on top of it.</p>
+      <p><img class="post-image" src="assets/blog/img/mcsi-5.png" alt="MCSI Certificate"></p>
+    `
   }
 ]
 
