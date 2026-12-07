@@ -975,7 +975,231 @@ const POSTS = [
       <p>A message full of typos and grammar mistakes doesn't just look careless — it actively undermines trust in the content itself, especially in a professional or technical context where precision is supposed to be the whole point. A client email, a security report, or a public writeup with sloppy grammar can make a reader question the rigor of the work behind it, regardless of how solid that work actually is. Clean, accurate writing is part of how competence gets communicated, not just decoration on top of it.</p>
       <p><img class="post-image" src="assets/blog/img/mcsi-5.png" alt="MCSI Certificate"></p>
     `
-  }
+  },
+
+
+  {
+      id: "gophish-phishing-simulation-lab",
+      title: "Running a Phishing Simulation End to End in a Local Lab",
+      date: "2026-10-09",
+      excerpt: "A class project that built a phishing scenario from scratch and ran it with GoPhish and MailHog on a local machine with fake data, tracking every stage from delivery to captured credentials.",
+      body: `
+        <p>The assignment was to create a mock scenario designed to convince people to click. I built, tested and presented the whole thing myself, entirely on my own machine. No real email was sent, and every recipient and credential was fake.</p>
+
+        <h2>The Lab Setup</h2>
+        <p>→ <strong>GoPhish</strong> is an open-source phishing simulation framework. It manages the campaign, the email template, the landing page and the results.</p>
+        <p>→ <strong>MailHog</strong> is a local mail-catching server. It accepts outgoing email and shows it in a web inbox instead of delivering it anywhere.</p>
+        <p>Pointing GoPhish's sending profile at MailHog meant the campaign "sent" its email to an inbox on my own machine, where I could inspect exactly what a recipient would have received.</p>
+
+        <h2>What a Campaign Is Made Of</h2>
+        <p>→ A sending profile that tells GoPhish where to deliver the mail.</p>
+        <p>→ An email template written to fit the scenario.</p>
+        <p>→ A landing page with a form that captures what is submitted.</p>
+        <p>→ A group of fake recipients.</p>
+        <p>→ The campaign itself, which ties those four together and launches.</p>
+        <!-- OPTIONAL: add one sentence here naming the scenario or pretext you chose -->
+
+        <h2>What GoPhish Tracks</h2>
+        <p>GoPhish records a recipient's progress through four stages: the email was sent, it was opened, the link was clicked, and data was submitted on the landing page. Opens are detected with a tiny tracking image in the email, and each recipient gets a unique link, so a click can be tied to one person.</p>
+        <p>In my test every stage registered. The email appeared in the MailHog inbox, the open and the click showed up in the GoPhish results, and the credentials entered on the landing page were captured. The data was fake, but the pipeline was complete.</p>
+
+        <h2>What a Local Test Doesn't Show</h2>
+        <p>The email never crossed the internet, so none of the controls that normally sit in front of an inbox were tested: sender authentication checks such as SPF, DKIM and DMARC, spam filtering, and link reputation. The project measures one half of phishing, what a person does once a message reaches them. It says nothing about whether that message would have reached them.</p>
+
+        <h2>Mapping It to Defenses</h2>
+        <p>Each stage of the funnel is a place a defense can interrupt it.</p>
+        <p>→ Delivery: sender authentication and mail filtering.</p>
+        <p>→ Click: user awareness, and checking where a link actually points.</p>
+        <p>→ Submission: multi-factor authentication, so a captured password alone isn't enough, and password managers, which won't autofill on a domain they don't recognize.</p>
+        <p>→ After the fact: an easy way for users to report suspicious email.</p>
+        <p><img class="post-image" src="assets/blog/img/gophish.png" alt="Phishing Campaign"></p>
+        <p><img class="post-image" src="assets/blog/img/gophish2.png" alt="Phishing Campaign"></p>
+        <p><img class="post-image" src="assets/blog/img/gophish3.png" alt="Phishing Campaign"></p>
+      `
+    },
+
+    {
+      id: "python-fundamentals-from-javascript",
+      title: "Starting Python: Core Syntax Through a JavaScript Lens",
+      date: "2026-11-25",
+      excerpt: "Starting Python with a JavaScript background: how variables, strings, lists, dictionaries, conditions and loops compare, with each concept practiced in a small script.",
+      body: `
+        <p>I started learning Python today, coming from JavaScript. The approach was to practice each concept in a small script and note its JavaScript equivalent, so the new syntax maps onto something already familiar.</p>
+      
+        <h2>Blocks Without Braces</h2>
+        <p>JavaScript groups code with parentheses and curly braces. Python uses a colon and indentation instead. Everything under a function or an <code>if</code> must be indented, and missing indentation is an error, not a style problem.</p>
+      
+        <h2>Variables and Types</h2>
+        <p>→ Strings, integers and floats are the basic types.</p>
+        <p>→ <code>int(30.9)</code> returns 30. It drops the decimal without rounding.</p>
+        <p>→ Python won't join a string and an integer with <code>+</code>, so the number has to be converted with <code>str()</code> first.</p>
+        <p>→ String methods such as <code>upper()</code>, <code>lower()</code>, <code>title()</code> and <code>len()</code> cover most everyday text work.</p>
+      
+        <h2>Math</h2>
+        <p>The usual operators work, plus <code>**</code> for exponents and <code>%</code> for the remainder. Division comes in two forms: <code>50 / 6</code> returns a decimal, while <code>50 // 6</code> returns the whole-number result, 8.</p>
+      
+        <h2>Working With Strings</h2>
+        <p>→ Indexing starts at 0, and a negative index counts from the end, so <code>[-1]</code> is the last character.</p>
+        <p>→ Slicing such as <code>[:4]</code> takes the first four characters.</p>
+        <p>→ <code>split()</code> breaks a string into a list, and <code>" ".join()</code> puts it back together.</p>
+        <p>→ <code>strip()</code> removes extra whitespace.</p>
+        <p>→ The <code>in</code> operator is case-sensitive, so <code>"a" in "Apple"</code> is False. Lowercasing both sides gives a case-insensitive match.</p>
+        <p>→ Python has three ways to format text. The f-string is the current standard and the equivalent of a JavaScript template literal.</p>
+      
+        <h2>Lists and Tuples</h2>
+        <p>→ Lists are Python's arrays. A slice includes the start index and excludes the end, so <code>[1:3]</code> returns two items.</p>
+        <p>→ <code>append</code> adds to the end, <code>insert</code> places an item at an index, and <code>pop</code> removes the last item or the one at a given index.</p>
+        <p>→ Two lists join with <code>+</code>, and nested lists hold records such as a name with a grade.</p>
+        <p>→ Tuples look like lists but can't be changed after they are created.</p>
+      
+        <h2>Dictionaries</h2>
+        <p>Dictionaries hold key and value pairs and are the equivalent of JavaScript objects. A new key is added by assigning to it or with <code>update()</code>, an existing value is changed by assigning again, and <code>get()</code> reads a value by key.</p>
+      
+        <h2>Conditions and Loops</h2>
+        <p>→ <code>if</code>, <code>elif</code> and <code>else</code> replace the JavaScript equivalents, with <code>and</code> and <code>or</code> instead of <code>&amp;&amp;</code> and <code>||</code>.</p>
+        <p>→ A <code>for</code> loop walks through a list item by item.</p>
+        <p>→ A <code>while</code> loop repeats as long as its condition is true, so it needs something inside that eventually makes it false.</p>
+      `
+    },
+
+     {
+      id: "hard-rock-landscape-redesign-concept",
+      title: "Redesigning a Local Business Website as a Concept Project",
+      date: "2026-11-26",
+      excerpt: "A week-long unofficial portfolio redesign of a landscaping company's site in plain HTML, CSS and JavaScript, with scroll-driven motion, a phone-first call bar and accessibility built in from the start.",
+      body: `
+        <p>I built an unofficial redesign concept for Hard Rock Landscape LLC, a landscaping and hardscaping company in Okauchee, Wisconsin. The build started on November 19 and was finished on November 26. It is a portfolio piece and not the company's live website, and the project says so: the footer labels it a design concept, search engines are told not to index it, and the README states it directly.</p>
+
+        <h2>Constraints</h2>
+        <p>The site uses plain HTML, CSS and JavaScript, with no frameworks and no build step, so the folder can be deployed to any static host. Photo slots are left blank on purpose, because no photos are used without permission. Empty slots show a placeholder label instead.</p>
+
+        <h2>The Scroll-Driven Stone Wall</h2>
+        <p>The centerpiece is a section where a wall of stone courses slides in from alternating sides as the page scrolls, then fades in the headline copy.</p>
+        <p>→ The wall is eight rows of stones whose widths and tones come from a seeded random number generator, so it looks identical on every load.</p>
+        <p>→ It is rebuilt when the screen width changes significantly, so the stones suit phone and desktop sizes.</p>
+        <p>→ Scroll progress inside a tall sticky stage drives the movement, and updates are batched with <code>requestAnimationFrame</code>.</p>
+
+        <h2>Other Motion</h2>
+        <p>→ Section headings reveal word by word when they scroll into view.</p>
+        <p>→ The award photo is revealed with a wipe.</p>
+        <p>→ The hero video plays only while it is visible.</p>
+        <p>→ Photos in the project carousel shift slightly as they pass, for a parallax effect.</p>
+
+        <h2>Interaction</h2>
+        <p>→ The services list is an accordion where hovering or clicking an item opens it and swaps the matching picture.</p>
+        <p>→ The projects carousel can be dragged, moved with buttons, or moved with the arrow keys, and a progress bar tracks position.</p>
+        <p>→ Reviews rotate every four seconds, pause on hover, and can be swiped on touch screens.</p>
+        <p>→ The consultation form is a front-end demo and sends nothing.</p>
+
+        <h2>Built for Phones</h2>
+        <p>The menu opens as a full-screen overlay. Once a phone visitor scrolls past the stone wall, a fixed bar appears with a call button and a free-consultation button, so contacting the business is always one tap away. Type sizes scale with <code>clamp()</code> instead of jumping between fixed breakpoints.</p>
+
+        <h2>Accessibility From the Start</h2>
+        <p>→ A skip link, labelled controls and visible keyboard focus.</p>
+        <p>→ Custom controls such as nav links and buttons can be operated from the keyboard.</p>
+        <p>→ For visitors who prefer reduced motion, the scroll animations, reveals, parallax and video autoplay are switched off, and the content stays fully readable.</p>
+      `
+    },
+
+     {
+      id: "python-functions-modules-classes-files",
+      title: "Python Functions, Modules, Classes and File Handling",
+      date: "2026-11-27",
+      excerpt: "Building on the basics with reusable functions, imported modules, classes kept in separate files, user input and file modes, practiced through a calculator and a shoe-budget program.",
+      body: `
+        <p>After the basics, the next step was organizing code so it can be reused: functions, modules, classes and files. Each idea was practiced in a small program.</p>
+
+        <h2>Functions</h2>
+        <p>→ A function starts with <code>def</code>, a name and a colon, and everything inside it must be indented.</p>
+        <p>→ Variables created inside a function are local to it.</p>
+        <p>→ Functions can take parameters, as in <code>add(x, y)</code>.</p>
+        <p>→ <code>print</code> shows a value on screen, while <code>return</code> hands it back to the caller. A function that only returns shows nothing until the result is printed.</p>
+
+        <h2>User Input and a Calculator</h2>
+        <p>The <code>input()</code> function always returns text, so numbers have to be converted with <code>float()</code>. The calculator asks for two numbers and an operator, and accepts either the symbol or the menu number for addition, subtraction, division, multiplication and exponents. Anything else prints "Unknown operator". Division by zero and non-numeric input aren't handled yet.</p>
+
+        <h2>Importing Modules</h2>
+        <p>→ <code>import sys</code> brings in system functions and parameters, such as the Python version.</p>
+        <p>→ <code>from datetime import datetime as dt</code> imports one name and gives it a shorter alias.</p>
+
+        <h2>Classes and Objects</h2>
+        <p>A class is a template and an object is one thing built from it. An <code>Employees</code> class lives in its own file with an <code>__init__</code> method that sets a name, department, role, salary and years employed. It also has a method that returns True once someone has twenty years of service. A second file imports the class, creates two employees and calls the methods.</p>
+
+        <h2>A Shoe-Budget Program</h2>
+        <p>→ A <code>Shoes</code> class stores a name and price and has methods to check the budget, work out the change and buy.</p>
+        <p>→ The program creates three pairs at low, medium and high prices and asks for a budget with <code>float(input())</code>.</p>
+        <p>→ If the entry isn't a number, a <code>try</code> and <code>except ValueError</code> block exits with a short message.</p>
+        <p>→ It goes through the pairs from most to least expensive, reports the first one the budget covers, says whether it is an exact match or how much is left over, and then exits.</p>
+        <p>A budget below the cheapest pair produces no message yet.</p>
+
+        <h2>Reading and Writing Files</h2>
+        <p>→ Files open in one of three modes: <code>r</code> to read, <code>w</code> to write and <code>a</code> to append.</p>
+        <p>→ Reading options include <code>read()</code> for everything, <code>readline()</code> for one line, <code>readlines()</code> for a list, and looping over the file line by line.</p>
+        <p>→ <code>seek(0)</code> returns to the start of the file, and <code>close()</code> releases it when finished.</p>
+      `
+    },
+
+     {
+      id: "python-tcp-port-scanner",
+      title: "Building a TCP Port Scanner in Python",
+      date: "2026-11-29",
+      excerpt: "A few days into learning Python: a TCP connect scanner built with only the standard library's socket module, what it reports, and where it falls short.",
+      body: `
+        <p>A few days into learning Python, I built a TCP port scanner using only the standard library.</p>
+
+        <h2>Starting With One Connection</h2>
+        <p>A socket connects two points on a network, an address and a port. The first script simply connected to a port on a host, using <code>AF_INET</code> for IPv4 and <code>SOCK_STREAM</code> for TCP. To give it something to connect to, a netcat listener on a local port worked as a test target.</p>
+
+        <h2>What a Port Scanner Does</h2>
+        <p>A service listening on a TCP port accepts connections, and a port with nothing listening refuses them. A scanner tries to connect to a range of ports and reports which attempts succeed. The result is a map of which services a machine exposes.</p>
+
+        <h2>How It Works</h2>
+        <p>→ The target is read from the command line with <code>sys.argv</code>, and a hostname is resolved to an IPv4 address.</p>
+        <p>→ A header prints the target and the start time.</p>
+        <p>→ For each port from 50 to 84, the script opens a TCP socket and calls <code>connect_ex</code>, which returns 0 on success instead of raising an exception.</p>
+        <p>→ Each port is reported open or closed, and the socket is closed.</p>
+        <p>→ A two-second timeout stops an unresponsive port from stalling the scan.</p>
+        <p>→ Ctrl+C and socket errors exit cleanly instead of showing a traceback.</p>
+
+        <h2>What "Closed" Hides</h2>
+        <p>Any non-zero result is reported as closed, but that covers two different situations. A refused connection means nothing is listening. A timeout usually means a firewall is silently dropping the packets. The script currently reports both the same way, and separating them would make the output more useful.</p>
+
+        <h2>Limits</h2>
+        <p>→ The port range is fixed in the code rather than passed in.</p>
+        <p>→ Ports are scanned one at a time, and every unresponsive port costs the full timeout.</p>
+        <p>→ A full TCP connection is made to each open port, so the scan is slow and easy for the target to log.</p>
+        <p>→ It reports whether a port is open but doesn't identify the service behind it.</p>
+      `
+    },
+
+     {
+      id: "python-banner-grabber",
+      title: "Grabbing Service Banners With Python Sockets",
+      date: "2026-12-01",
+      excerpt: "Reading the first message a service sends after a connection to learn what is running, and why web servers need a different approach from most other services.",
+      body: `
+        <p>When a connection opens to a port, many services send a message first. This is the banner, and it often names the software and its version. The version matters because it can be looked up against known vulnerabilities.</p>
+
+        <h2>Which Services Speak First</h2>
+        <p>Protocols such as SSH, FTP and SMTP typically announce themselves as soon as a client connects. HTTP servers wait for the client to send a request first, so connecting and listening produces nothing. A banner grabber has to handle both cases.</p>
+
+        <h2>How the Script Works</h2>
+        <p>→ The target comes from the command line, and the script loops over a range of ports.</p>
+        <p>→ For each port it opens a socket with a three-second timeout and connects.</p>
+        <p>→ It waits for up to 1024 bytes and prints whatever arrives.</p>
+        <p>→ On silence from an HTTP-style port (80, 443 or 8080), it sends a minimal GET request and reads the reply instead.</p>
+        <p>→ On silence from any other port, it reports the port as open and needing a probe.</p>
+        <p>→ A refused connection is reported as closed.</p>
+
+        <h2>What It Doesn't Handle Yet</h2>
+        <p>→ Port 443 expects a TLS handshake, so a plain-text request won't return a readable response.</p>
+        <p>→ A connection that times out is reported the same way as a port that is open but silent, although they mean different things.</p>
+        <p>→ Sockets aren't explicitly closed after use.</p>
+
+        <h2>The Defensive Side</h2>
+        <p>A banner is information handed to anyone who connects. Many services can be configured to reveal less, such as dropping the version number. That doesn't fix an unpatched service, but it removes a shortcut for anyone scanning for a specific vulnerable version.</p>
+      `
+    }
 ]
 
 window.POSTS = POSTS

@@ -1,17 +1,48 @@
 const PROJECTS = [
     {
+        id: "hard-rock-landscape-redesign",
+        image: "../../assets/img/hardrock.png",
+        name: "Hard Rock Landscape Redesign",
+        category: "webdev",
+        tagline: "A local landscaper's website, rebuilt around the stone.",
+        description: "An unofficial redesign concept for a Wisconsin landscaping and hardscaping company, built as a portfolio piece in plain HTML, CSS and JavaScript with no frameworks. Concept only, not the company's live site.",
+        tags: [
+            "javascript", "css", "responsive", "animation"
+        ],
+        link: {
+            demo: "https://hardrock-landscape-pitch.vercel.app/",
+        }
+    },
+
+    {
+        id: "phishing-simulation-lab",
+        image: "../../assets/img/gophish.png",
+        name: "Phishing Simulation Lab",
+        category: "cyber",
+        tagline: "Build the lure. Track every click. Map the gaps.",
+        description: "A class project that built a mock phishing scenario from scratch and ran it end to end in an isolated local environment. GoPhish handled the campaign, email template, landing page and tracking, while MailHog caught the outgoing mail locally, so no real email was sent and all data was fake. The GoPhish dashboard recorded each stage: delivery, open, click and captured credentials.",
+        tags: [
+            "gophish", "mailhog", "phishing", "security"
+        ],
+        link: {
+            blog: "https://egbewaletoluwani-portfolio.vercel.app/post.html?slug=gophish-phishing-simulation-lab"
+        }
+    },
+
+    {
         id: "clatter",
         image: "../../assets/img/clatter.png",
         name: "Clatter",
         category: "webdev",
         tagline: "Your loudest chat deserves its own app.",
-        description: "A group chat web app built in about a week — my first project with real authentication, persistent state, and a live database instead of a static site. Handles email/password and Google sign-in via Firebase Auth, a guided profile-completion flow, and real-time group messaging backed by Firestore, secured with custom Firestore security rules I wrote and later audited for access control flaws.",
+        description: "A group chat web app built in about a week — my first project with real authentication, persistent state, and a live database instead of a static site. Handles email/password and Google sign-in via Firebase Auth,  and real-time group messaging backed by Firestore, secured with custom Firestore security rules I wrote and later audited for access control flaws. Proof of concept only.",
         tags: [
             "javascript", "firebase", "webapp", "auth"
         ],
         link: {
             demo: "https://augustfire26-8463d.web.app/",
-            github: "https://github.com/EgbewaleToluwani/Clatter"
+            github: "https://github.com/EgbewaleToluwani/Clatter",
+            blog: "https://google.com"
         }
     },
 

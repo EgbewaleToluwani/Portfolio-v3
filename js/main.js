@@ -48,12 +48,15 @@ const renderProjects=()=> {
             ? `<a target="_blank" href="${element.link.demo}">Live Project</a>`
             : "";
         const githubButton = element.link.github
-            ? `<a target="_blank" href="${element.link.github}">Github</a>`
+            ? `<a target="_blank" href="${element.link.github}">Github</a>`            
+            : "";
+        const blogButton = element.link.blog
+            ? `<a target="_blank" href="${element.link.blog}">Blog</a>`
             : "";
         const imagePreview = element.image
             ? `<img class="image-preview" src="${element.image}" alt="">`
             : "";
-        projectCard.innerHTML=`<div class="projectImage">${imagePreview}</div><h3>${element.name}</h3><p>${element.description}</p><div class="projectTags">${element.tags.map((tag)=> `<span>#${tag} </span>`).join("")}</div><div class="projectLinks" style="display: flex; gap: 10px; justify-content: right;">${demoButton} ${githubButton}</div>`
+        projectCard.innerHTML=`<div class="projectImage">${imagePreview}</div><h3>${element.name}</h3><p>${element.description}</p><div class="projectTags">${element.tags.map((tag)=> `<span>#${tag} </span>`).join("")}</div><div class="projectLinks" style="display: flex; gap: 10px; justify-content: right;">${demoButton} ${githubButton} ${blogButton}</div>`
         grid.appendChild(projectCard)
         observer.observe(projectCard)
     })
