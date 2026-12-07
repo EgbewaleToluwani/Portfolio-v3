@@ -10,7 +10,7 @@ const PROJECTS = [
             "javascript", "css", "responsive", "animation"
         ],
         link: {
-            demo: "https://hardrock-landscape-pitch.vercel.app/",
+            demo: "https://hardrock-landscape-pitch.vercel.app/"
         }
     },
 
@@ -41,8 +41,7 @@ const PROJECTS = [
         ],
         link: {
             demo: "https://augustfire26-8463d.web.app/",
-            github: "https://github.com/EgbewaleToluwani/Clatter",
-            blog: "https://google.com"
+            github: "https://github.com/EgbewaleToluwani/Clatter"
         }
     },
 
