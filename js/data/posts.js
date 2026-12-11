@@ -101,7 +101,7 @@ const POSTS = [
     </ul>
 
     <p>Built entirely in bash — curl, jq, grep, sed — and a lot of tracing through exactly what each line does before trusting it with real domains.</p>
-    <p id="link-to-git"><a href="https://github.com/EgbewaleToluwani/Kali/blob/main/Domain%20Exposure%20Audit/domain-exposure-audit.sh" target="_blank">Check out the script on GitHub →</a></p>
+    <p id="link-to-git"><a href="https://github.com/EgbewaleToluwani/Kali/tree/main/Domain%20Exposure%20Audit" target="_blank">Check out the script on GitHub →</a></p>
   `
     },
 

@@ -10,7 +10,8 @@ const PROJECTS = [
             "javascript", "css", "responsive", "animation"
         ],
         link: {
-            demo: "https://hardrock-landscape-pitch.vercel.app/"
+            demo: "https://hardrock-landscape-pitch.vercel.app/",
+            blog: "https://egbewaletoluwani-portfolio.vercel.app/post.html?slug=hard-rock-landscape-redesign-concept"
         }
     },
 
@@ -31,7 +32,7 @@ const PROJECTS = [
 
     {
         id: "clatter",
-        image: "../../assets/img/clatter.png",
+        image: "../../assets/img/clatter2.png",
         name: "Clatter",
         category: "webdev",
         tagline: "Your loudest chat deserves its own app.",
@@ -41,7 +42,8 @@ const PROJECTS = [
         ],
         link: {
             demo: "https://augustfire26-8463d.web.app/",
-            github: "https://github.com/EgbewaleToluwani/Clatter"
+            github: "https://github.com/EgbewaleToluwani/Clatter",
+            blog: "https://egbewaletoluwani-portfolio.vercel.app/post.html?slug=clatter-launch-web-dev-and-security-showcase"
         }
     },
 
@@ -57,7 +59,8 @@ const PROJECTS = [
         ],
         link: {
             demo: "",
-            github: "https://github.com/EgbewaleToluwani/Kali/tree/main/Domain%20Exposure%20Audit"  
+            github: "https://github.com/EgbewaleToluwani/Kali/tree/main/Domain%20Exposure%20Audit",
+            blog: "https://egbewaletoluwani-portfolio.vercel.app/post.html?slug=domain-exposure-audit-bash-tool"
         }
     },
 
@@ -67,7 +70,7 @@ const PROJECTS = [
         name: "Dalian's Cafe",
         category: "webdev",
         tagline: "An unsolicited redesign of a Downtown LA coffee shop.",
-        description: "A full unsolicited redesign of Dalian's Cafe — a European-inspired coffee shop in Downtown Los Angeles. Focused on translating the shop's in-person warmth into a considered digital identity.",
+        description: "A full unsolicited redesign of Dalian's Cafe — a European-inspired coffee shop in Downtown Los Angeles. Focused on translating the shop's in-person warmth into a considered digital identity. Concept only, not the company's live site.",
         tags: [
             "html", "css", "responsive", "ui-design"
         ],
@@ -110,14 +113,14 @@ const PROJECTS = [
     },
 
     {
-        id: "responsive-landing-page",
+        id: "the-place-collective",
         image: "../../assets/img/landing.png",
-        name: "Responsive Landing Page",
+        name: "The Place Collective: Landing Page Recreation",
         category: "webdev",
         tagline: "Layout discipline, stripped of decoration.",
-        description: "Clean responsive webpage focused on layout structure, UI spacing, and responsiveness, built with semantic HTML and modern CSS.",
+        description: "A front-end recreation of The Place Collective's landing page, built from the live site as a design reference. I focused on matching the layout and typography, responsive behavior down to 375px, and the loading and scroll interactions. Unofficial and not affiliated with the original; all content belongs to its owners.",
         tags: [
-            "html", "css", "responsive", "ui-design", "semantic-html"
+            "html", "css", "responsive", "recreation"
         ],
         link:  {
             demo: "http://theplacecollective.vercel.app/",

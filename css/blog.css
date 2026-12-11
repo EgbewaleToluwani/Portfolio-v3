@@ -38,6 +38,12 @@ header a {
     line-height: 1.5;
 }
 
+.project-card p:last-of-type {
+    margin-top: 20px;
+    display: flex;
+    justify-content: end;
+}
+
 .project-card a {
     background: linear-gradient(90deg, var(--projectsButton));
     border: none;

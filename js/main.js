@@ -13,11 +13,11 @@ const changeFilterStudio=()=> {
 
 const modeSwitch=()=> {    
     let mode = document.documentElement.getAttribute("data-mode")
-    let modeLabel = document.getElementById("mode-label")
+    // let modeLabel = document.getElementById("mode-label")
     window.scrollTo({top: 0, behavior: "auto"})
     mode==="studio"
-    ?(document.documentElement.setAttribute("data-mode", "ops"), renderRoles("ops"), renderCopy("ops"), modeLabel.textContent="ops", changeFilterOps(), renderProjects())
-    :(document.documentElement.setAttribute("data-mode", "studio"), renderRoles("studio"), renderCopy("studio"), modeLabel.textContent="studio", changeFilterStudio(), renderProjects());
+    ?(document.documentElement.setAttribute("data-mode", "ops"), renderRoles("ops"), renderCopy("ops"), changeFilterOps(), renderProjects())
+    :(document.documentElement.setAttribute("data-mode", "studio"), renderRoles("studio"), renderCopy("studio"), changeFilterStudio(), renderProjects());
 }
 
 
